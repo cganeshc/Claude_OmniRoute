@@ -182,12 +182,12 @@ test("MCP-tools gate ignores per-module counts and the CLI catalog total", () =>
 });
 
 test("compression-engines and CLI-tools gates catch their v3.8.49 drift", () => {
-  const eng = makeValidator(11, {
+  const eng = makeValidator(12, {
     what: "compression engines",
     pattern: /(\d+)[-\s](?:engine stack|composable engines|stacked engines)/gi,
   });
-  assert.equal(eng("11-engine stack").ok, true);
-  assert.equal(eng("10-engine stack").ok, false);
+  assert.equal(eng("12-engine stack").ok, true);
+  assert.equal(eng("11-engine stack").ok, false);
 
   const cli = makeValidator(33, {
     what: "CLI tools",

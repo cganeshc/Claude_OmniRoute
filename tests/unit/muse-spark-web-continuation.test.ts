@@ -236,3 +236,23 @@ test("muse-spark-web: GraphQL error in 200 response is detected", async () => {
     restore();
   }
 });
+
+test("muse-spark-web: GraphQL fetch failures are sanitized before reaching the client", async () => {
+  __resetMuseSparkConversationCacheForTesting();
+  const executor = new MuseSparkWebExecutor();
+
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => {
+    throw new Error("network failed at /Users/example/private.ts:42\nsecret stack detail");
+  };
+
+  try {
+    const result = await executor.execute(withConnection("conn-fetch-error"));
+    assert.equal(result.response.status, 502);
+    const body = await result.response.json();
+    assert.match(body.error.message, /network failed/);
+    assert.doesNotMatch(body.error.message, /Users\/example|secret stack detail/);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
