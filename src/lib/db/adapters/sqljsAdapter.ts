@@ -31,13 +31,6 @@ function resolveSqlJsWasmPath(): string {
     const sqlJsEntry = _require.resolve("sql.js");
     candidatePaths.push(path.join(path.dirname(sqlJsEntry), "sql-wasm.wasm"));
   } catch {}
-  try {
-    const sqlJsPackage = _require.resolve("sql.js/package.json");
-    candidatePaths.push(
-      path.join(path.dirname(sqlJsPackage), "dist", "sql-wasm.wasm"),
-      path.join(path.dirname(sqlJsPackage), "sql-wasm.wasm")
-    );
-  } catch {}
 
   for (const candidatePath of candidatePaths) {
     if (fs.existsSync(candidatePath)) {
