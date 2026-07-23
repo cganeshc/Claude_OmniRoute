@@ -413,7 +413,9 @@ export const APIKEY_PROVIDERS_REGIONAL = {
     textIcon: "SL",
     website: "https://sea-lion.ai",
     hasFree: true,
-    freeNote: "Permanently free at 10 RPM — AI Singapore's Southeast-Asian models (Llama/Qwen/Gemma SEA-LION).",
-    authHint: "Sign in at sea-lion.ai with Google (no card, no region wall), create an API key, then paste it here.",
+    freeNote:
+      "Permanently free at 10 RPM — AI Singapore's Southeast-Asian models (Llama/Qwen/Gemma SEA-LION).",
+    authHint:
+      "Sign in at sea-lion.ai with Google (no card, no region wall), create an API key, then paste it here.",
   },
 };
